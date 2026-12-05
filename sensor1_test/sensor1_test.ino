@@ -1,5 +1,6 @@
 const int SENSOR = 2;
 const int GREEN = 8;
+bool lastOccupied = false;
 
 void setup() {
   pinMode(SENSOR, INPUT);
@@ -8,8 +9,12 @@ void setup() {
 }
 
 void loop() {
-  bool occupied = digitalRead(SENSOR) == LOW;   // LOW means something is in front of the sensor
-  digitalWrite(GREEN, occupied ? LOW : HIGH);   // green on = slot free
-  Serial.println(occupied ? "Slot 1: OCCUPIED" : "Slot 1: FREE");
-  delay(300);
+  bool occupied = digitalRead(SENSOR) == LOW;
+  digitalWrite(GREEN, occupied ? LOW : HIGH);
+
+  if (occupied != lastOccupied) {
+    Serial.println(occupied ? "Slot 1: OCCUPIED" : "Slot 1: FREE");
+    lastOccupied = occupied;
+  }
+  delay(100);
 }
